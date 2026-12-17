@@ -1,0 +1,47 @@
+{
+  "configById": {
+    "Image!gridimg": {
+      "cameraState": {"distance": 20, "perspective": true, "phi": 60, "target": [0,0,0], "targetOffset": [0,0,0], "targetOrientation": [0,0,0,1], "thetaOffset": 60, "fovy": 45, "near": 0.5, "far": 5000},
+      "followMode": "follow-pose", "scene": {}, "transforms": {}, "topics": {}, "layers": {},
+      "publish": {"type": "point", "poseTopic": "/move_base_simple/goal", "pointTopic": "/clicked_point", "poseEstimateTopic": "/initialpose", "poseEstimateXDeviation": 0.5, "poseEstimateYDeviation": 0.5, "poseEstimateThetaDeviation": 0.26179939},
+      "synchronize": false,
+      "imageMode": {"imageTopic": "/grid/image"}
+    },
+    "3D!grid3d": {
+      "cameraState": {"perspective": false, "distance": 6, "phi": 0.5, "thetaOffset": 90, "targetOffset": [0,0,0], "target": [0,0,0], "targetOrientation": [0,0,0,1], "fovy": 45, "near": 0.5, "far": 5000},
+      "followMode": "follow-position",
+      "followTf": "odom",
+      "scene": {"enableStats": false},
+      "transforms": {},
+      "topics": {
+        "/grid/obstacles": {"visible": true, "colorMode": "custom", "minColor": "#ffffff30", "maxColor": "#e02020ff", "unknownColor": "#00000000", "invalidColor": "#00000000", "frameLocked": true},
+        "/grid/lines": {"visible": true, "colorMode": "custom", "minColor": "#00000000", "maxColor": "#2090ffff", "unknownColor": "#00000000", "invalidColor": "#00000000", "frameLocked": true},
+        "/grid/stalli": {"visible": true},
+        "/scan": {"visible": true, "colorField": "intensity", "colorMode": "flat", "flatColor": "#ffb000ff", "pointSize": 3},
+        "/odometry/filtered": {"visible": true}
+      },
+      "layers": {
+        "grid": {"visible": true, "drawBehind": true, "instanceId": "a1b2c3d4-0000-4000-8000-000000000001", "layerId": "foxglove.Grid", "size": 8, "divisions": 8, "lineWidth": 1, "color": "#808080", "position": [0,0,0], "rotation": [0,0,0], "frameId": "odom"}
+      },
+      "publish": {"type": "point", "poseTopic": "/move_base_simple/goal", "pointTopic": "/clicked_point", "poseEstimateTopic": "/initialpose", "poseEstimateXDeviation": 0.5, "poseEstimateYDeviation": 0.5, "poseEstimateThetaDeviation": 0.26179939},
+      "synchronize": false,
+      "imageMode": {}
+    },
+    "RawMessages!stalliinfo": {"defaultExpanded": true, "topicPath": "/grid/stalli_info"},
+    "SourceInfo!gridsrc": {}
+  },
+  "globalVariables": {},
+  "userNodes": {},
+  "playbackConfig": {"speed": 1},
+  "layout": {
+    "direction": "row",
+    "first": "Image!gridimg",
+    "second": {
+      "direction": "column",
+      "first": "3D!grid3d",
+      "second": {"direction": "row", "first": "RawMessages!stalliinfo", "second": "SourceInfo!gridsrc", "splitPercentage": 65},
+      "splitPercentage": 70
+    },
+    "splitPercentage": 50
+  }
+}

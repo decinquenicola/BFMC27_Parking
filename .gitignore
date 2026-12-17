@@ -13,6 +13,8 @@
 !auto/**/package.xml
 !auto/**/setup.cfg
 !auto/parking_maneuver/resource/*
+# layout Foxglove
+!strumenti/**/*.json
 
 # mai nel repo: dati, risultati, repo dell'auto, file generati
 bags/

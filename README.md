@@ -14,6 +14,7 @@ L'obiettivo è il parcheggio in parallelo in retromarcia, "a S", in stalli liber
 | `auto/parking_maneuver/` | Pacchetto ROS 2 del parcheggio che gira sull'auto: `parking_fsm` (mappatura degli stalli, fine zona da tratteggio), `parking_executioner` (manovra ad archi), `occupancy_grid_node` (griglia e stalli in tempo reale) |
 | `analisi/` | Script di analisi delle registrazioni: estrazione dei frame, BEV, mosaici, LiDAR, fasi della manovra, curvatura reale, fine zona; risultati per giornata (`RISULTATI.md`) |
 | `calibrazione/` | Acquisizione delle immagini di calibrazione |
+| `strumenti/foxglove/` | Layout Foxglove: parcheggio (decisioni, stati, camera, LiDAR) e griglia di occupazione (`/grid/*`) |
 
 Ogni cartella ha il proprio `README.md`.
 

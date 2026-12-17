@@ -1,0 +1,350 @@
+{
+  "configById": {
+    "SourceInfo!1udka1k": {},
+    "StateTransitions!3hufyd4": {
+      "paths": [
+        {
+          "value": "/decision.data",
+          "timestampMethod": "receiveTime",
+          "customStates": {
+            "type": "discrete",
+            "states": []
+          },
+          "id": "9ec34ee3-a796-4bc3-9430-f6211d6f6521"
+        }
+      ],
+      "isSynced": true,
+      "showLegend": true,
+      "legendDisplay": "top",
+      "xAxisDisplayMethod": "relative"
+    },
+    "RawMessages!157taoc": {
+      "defaultExpanded": false,
+      "topicPath": "/motion_control"
+    },
+    "RawMessages!34dllqw": {
+      "defaultExpanded": false,
+      "topicPath": "/sw_enabled"
+    },
+    "RosOut!1i9xvvd": {
+      "minLogLevel": 1,
+      "searchTerms": [],
+      "nameFilter": {},
+      "fontSize": 12,
+      "showLevel": true,
+      "showDate": true,
+      "showTime": true,
+      "showTimezone": true,
+      "showName": true,
+      "showSourceLocation": false
+    },
+    "RawMessages!2z8vjyg": {
+      "defaultExpanded": false,
+      "topicPath": "/rosout"
+    },
+    "3D!3axgahm": {
+      "cameraState": {
+        "perspective": true,
+        "distance": 7.169718448170193,
+        "phi": 44.88888888889083,
+        "thetaOffset": 84.8888888888901,
+        "targetOffset": [
+          0.05395711216808479,
+          0.44785026151714563,
+          3.3387288071388255e-18
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "targetOrientation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "fovy": 45,
+        "near": 0.5,
+        "far": 5000
+      },
+      "followMode": "follow-pose",
+      "scene": {},
+      "transforms": {},
+      "topics": {
+        "/scan": {
+          "visible": true,
+          "colorField": "intensity",
+          "colorMode": "colormap",
+          "colorMap": "turbo"
+        }
+      },
+      "layers": {
+        "grid": {
+          "visible": true,
+          "drawBehind": false,
+          "instanceId": "abd5b058-94e2-4d07-9b03-8c94bc0058a6",
+          "layerId": "foxglove.Grid",
+          "size": 10,
+          "divisions": 10,
+          "lineWidth": 1,
+          "color": "#248eff",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "publish": {
+        "type": "point",
+        "poseTopic": "/move_base_simple/goal",
+        "pointTopic": "/clicked_point",
+        "poseEstimateTopic": "/initialpose",
+        "poseEstimateXDeviation": 0.5,
+        "poseEstimateYDeviation": 0.5,
+        "poseEstimateThetaDeviation": 0.26179939
+      },
+      "synchronize": false,
+      "imageMode": {}
+    },
+    "Image!3buum29": {
+      "cameraState": {
+        "distance": 20,
+        "perspective": true,
+        "phi": 60,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "targetOffset": [
+          0,
+          0,
+          0
+        ],
+        "targetOrientation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "thetaOffset": 60,
+        "fovy": 45,
+        "near": 0.5,
+        "far": 5000
+      },
+      "followMode": "follow-pose",
+      "scene": {},
+      "transforms": {},
+      "topics": {},
+      "layers": {},
+      "publish": {
+        "type": "point",
+        "poseTopic": "/move_base_simple/goal",
+        "pointTopic": "/clicked_point",
+        "poseEstimateTopic": "/initialpose",
+        "poseEstimateXDeviation": 0.5,
+        "poseEstimateYDeviation": 0.5,
+        "poseEstimateThetaDeviation": 0.26179939
+      },
+      "synchronize": false,
+      "imageMode": {
+        "imageTopic": "/lanekeeping_frame"
+      }
+    },
+    "Image!onbj35": {
+      "cameraState": {
+        "distance": 20,
+        "perspective": true,
+        "phi": 60,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "targetOffset": [
+          0,
+          0,
+          0
+        ],
+        "targetOrientation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "thetaOffset": 60,
+        "fovy": 45,
+        "near": 0.5,
+        "far": 5000
+      },
+      "followMode": "follow-pose",
+      "scene": {},
+      "transforms": {},
+      "topics": {},
+      "layers": {},
+      "publish": {
+        "type": "point",
+        "poseTopic": "/move_base_simple/goal",
+        "pointTopic": "/clicked_point",
+        "poseEstimateTopic": "/initialpose",
+        "poseEstimateXDeviation": 0.5,
+        "poseEstimateYDeviation": 0.5,
+        "poseEstimateThetaDeviation": 0.26179939
+      },
+      "synchronize": false,
+      "imageMode": {
+        "imageTopic": "/mask_frame_topic"
+      }
+    },
+    "Image!36echrx": {
+      "cameraState": {
+        "distance": 20,
+        "perspective": true,
+        "phi": 60,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "targetOffset": [
+          0,
+          0,
+          0
+        ],
+        "targetOrientation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "thetaOffset": 60,
+        "fovy": 45,
+        "near": 0.5,
+        "far": 5000
+      },
+      "followMode": "follow-pose",
+      "scene": {},
+      "transforms": {},
+      "topics": {},
+      "layers": {},
+      "publish": {
+        "type": "point",
+        "poseTopic": "/move_base_simple/goal",
+        "pointTopic": "/clicked_point",
+        "poseEstimateTopic": "/initialpose",
+        "poseEstimateXDeviation": 0.5,
+        "poseEstimateYDeviation": 0.5,
+        "poseEstimateThetaDeviation": 0.26179939
+      },
+      "synchronize": false,
+      "imageMode": {
+        "imageTopic": "/sign_detection_frame"
+      }
+    },
+    "Image!1c1x9ud": {
+      "cameraState": {
+        "distance": 20,
+        "perspective": true,
+        "phi": 60,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "targetOffset": [
+          0,
+          0,
+          0
+        ],
+        "targetOrientation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "thetaOffset": 60,
+        "fovy": 45,
+        "near": 0.5,
+        "far": 5000
+      },
+      "followMode": "follow-pose",
+      "scene": {},
+      "transforms": {},
+      "topics": {},
+      "layers": {},
+      "publish": {
+        "type": "point",
+        "poseTopic": "/move_base_simple/goal",
+        "pointTopic": "/clicked_point",
+        "poseEstimateTopic": "/initialpose",
+        "poseEstimateXDeviation": 0.5,
+        "poseEstimateYDeviation": 0.5,
+        "poseEstimateThetaDeviation": 0.26179939
+      },
+      "synchronize": false,
+      "imageMode": {
+        "imageTopic": "/perspective_ROI_frame_topic"
+      }
+    }
+  },
+  "globalVariables": {},
+  "userNodes": {},
+  "playbackConfig": {
+    "speed": 1
+  },
+  "layout": {
+    "first": "SourceInfo!1udka1k",
+    "second": {
+      "direction": "row",
+      "first": {
+        "first": "StateTransitions!3hufyd4",
+        "second": {
+          "first": "RawMessages!157taoc",
+          "second": {
+            "first": "RawMessages!34dllqw",
+            "second": {
+              "first": "RosOut!1i9xvvd",
+              "second": "RawMessages!2z8vjyg",
+              "direction": "column"
+            },
+            "direction": "column",
+            "splitPercentage": 17.32673267326733
+          },
+          "direction": "column",
+          "splitPercentage": 16.528925619834713
+        },
+        "direction": "column",
+        "splitPercentage": 16.933638443935926
+      },
+      "second": {
+        "first": "3D!3axgahm",
+        "second": {
+          "first": {
+            "first": "Image!3buum29",
+            "second": "Image!onbj35",
+            "direction": "row"
+          },
+          "second": {
+            "first": "Image!36echrx",
+            "second": "Image!1c1x9ud",
+            "direction": "row"
+          },
+          "direction": "column",
+          "splitPercentage": 50.870147255689425
+        },
+        "direction": "column",
+        "splitPercentage": 28.14645308924485
+      },
+      "splitPercentage": 45.86877498584194
+    },
+    "direction": "row",
+    "splitPercentage": 27.431906614785994
+  }
+}
