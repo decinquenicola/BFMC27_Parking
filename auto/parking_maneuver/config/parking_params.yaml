@@ -1,0 +1,225 @@
+# =====================================================================
+# parking_params.yaml — Configurazione manovra di parcheggio
+# =====================================================================
+# Due nodi:
+#   parking_fsm          → mappatura: trova lo slot libero scansionando
+#                          linee orizzontali (telecamera) e ostacoli (LiDAR).
+#   parking_executioner  → esegue la manovra a 3 archi (entrata + uscita).
+#
+# Convenzioni segni (interne al codice, NON toccarle dal yaml):
+#   vel    > 0 → avanti     vel    < 0 → retromarcia
+#   radius > 0 → sterzo SX  radius < 0 → sterzo DX   |radius| ≥ 9 → dritto
+#
+# Tutti i raggi nello yaml sono MAGNITUDINI positive: il segno (lato) lo
+# mette il codice in base a `park_right`.
+# =====================================================================
+
+
+# =====================================================================
+# parking_fsm — Mappatura slot
+# =====================================================================
+parking_fsm:
+  ros__parameters:
+
+    # ── Movimento durante la scansione ────────────────────────────────
+    mapping_vel:        0.20    # [m/s] velocità di avanzamento mentre scansiona
+    control_rate_hz:    50.0    # [Hz]  frequenza loop di controllo
+
+    # ── Sicurezza ─────────────────────────────────────────────────────
+    odom_timeout_sec:   1.0     # [s]   se non arrivano odom per più di così → stop
+
+    # ── Offset sensori (rispetto al rear axle, base_footprint) ────────
+    # Servono per portare le rilevazioni nel frame del veicolo.
+    lidar_offset_x:     0.275   # [m]   distanza LiDAR ↔ rear axle (calibrato)
+    nose_offset_x:      0.33    # [m]   distanza paraurti anteriore ↔ rear axle
+
+    # ── Detection ostacoli (LiDAR) ────────────────────────────────────
+    # Un beam laterale (90° dx o sx) sotto soglia → "c'è qualcosa".
+    # Le "confirmations" servono a filtrare i falsi positivi/negativi:
+    # serve N letture consecutive sotto/sopra soglia per dichiarare
+    # inizio o fine ostacolo.
+    obstacle_threshold:             0.45    # [m] sotto = ostacolo presente
+    obstacle_start_confirmations:   4       # letture per dichiarare INIZIO ostacolo
+    obstacle_end_confirmations:     4       # letture per dichiarare FINE ostacolo
+
+    # ── Detection linee orizzontali (camera) ──────────────────────────
+    # Ogni slot è delimitato da due linee. Una linea viene "registrata"
+    # solo se sono passati `no_line_debounce` frame senza linea
+    # dall'ultima rilevazione, e la sua x è almeno `min_line_spacing`
+    # davanti all'ultima registrata. Evita che la stessa linea venga
+    # contata due volte.
+    no_line_debounce:   10      # frame senza linea per resettare lo stato
+    min_line_spacing:   0.50    # [m] distanza minima tra due linee successive
+
+    # ── Numero di coppie di slot da valutare ──────────────────────────
+    # Una "coppia di slot" = una coppia di linee orizzontali consecutive,
+    # che definisce uno slot per lato (destra + sinistra). Esempio: 2 coppie
+    # in pista di prova = 3 linee = 2 line-pair = n_slot_pairs=2.
+    # In gara, impostare al numero di coppie atteso (es. 3 → 4 linee).
+    # Se viene raggiunto senza trovare slot liberi → abort (unlock).
+    n_slot_pairs:       5       # numero coppie di linee da valutare
+
+    # ── Safety: distanza massima durante la mappatura ─────────────────
+    # Il limite "uscita zona parcheggi" è calcolato DINAMICAMENTE al
+    # rilevamento della prima linea orizzontale:
+    #
+    #   limit = first_line_x + n_slot_pairs * slot_length_m + extra_mapping_dist_m
+    #
+    # Esempio: prima linea vista a fwd=0.5m, 2 coppie, slot 0.70m, extra 1.0m
+    #          → limit = 0.5 + 2*0.70 + 1.0 = 2.9 m
+    # Così il limite si adatta automaticamente a dove la macchina è entrata
+    # nella zona parcheggi.
+    slot_length_m:        0.70  # [m] lunghezza nominale di uno slot (Line[i] → Line[i+1])
+    extra_mapping_dist_m: 1.0   # [m] margine oltre l'ultima linea (per confirmation
+                                #     frame ostacolo + tolleranza di scansione)
+
+    # Fallback STATICO usato SOLO finché la prima linea non è ancora stata
+    # rilevata (es. camera muta, partenza prima della zona). Dimensionare a
+    # un valore ragionevolmente più grande della distanza tipica di
+    # avvicinamento alla prima linea.
+    max_mapping_dist_m:   2.0   # [m] tetto pre-prima-linea
+
+
+# =====================================================================
+# parking_executioner — Esecuzione manovra a 3 archi
+# =====================================================================
+# La manovra è simmetrica: entrata e uscita sono fatte di 3 archi
+# ciascuna, ognuno con il proprio raggio. I parametri sono separati
+# per LATO (right/left) per gestire asimmetrie meccaniche del veicolo
+# (servo, attriti gomme, ecc.).
+#
+# ENTRATA (3 archi):
+#   POSITIONING  → avanti dritto fino a x_local = enter_x_start
+#   ARC_1        → retromarcia, sterzo verso slot, fino a yaw_rel = theta1
+#   ARC_2        → retromarcia, sterzo opposto, fino a yaw_rel = theta2
+#   ARC_3        → AVANTI, sterzo verso slot, fino a yaw_rel = 0
+#
+# USCITA (3 archi, annullano l'entrata in ordine inverso):
+#   ARC_OUT_1    → retromarcia, annulla ARC_3, fino a yaw_rel = theta2
+#   ARC_OUT_2    → avanti, sterzo verso corsia, fino a yaw_rel = theta1
+#   ARC_OUT_3    → avanti, raddrizza, fino a yaw_rel = 0
+#   EXIT_CLEAR   → avanti dritto fino a x_local = exit_x_clear
+#
+# Tutti i `theta*` sono in gradi, magnitudini positive (il segno lo
+# mette il lato). Tutti i raggi `R*` sono in metri, magnitudini
+# positive. R più piccolo = curva più stretta = sterza di più.
+# =====================================================================
+parking_executioner:
+  ros__parameters:
+
+    # ─────────────────────────────────────────────────────────────────
+    # COMUNI (validi per tutta la manovra)
+    # ─────────────────────────────────────────────────────────────────
+
+    control_rate_hz:    50.0    # [Hz]  frequenza loop di controllo
+
+    # ── Velocità ──────────────────────────────────────────────────────
+    # Magnitudini positive: il segno (avanti/indietro) lo mette il
+    # singolo segmento della sequenza.
+    positioning_vel:    0.20    # [m/s] velocità in POSITIONING e EXIT_CLEAR
+                                #       (raggio preso da /lanekeeping/cmd_vel)
+    park_vel:           0.12    # [m/s] velocità in tutti gli archi (entrata + uscita).
+                                #       Tieni basso per controllabilità: gli archi sono
+                                #       a raggio piccolo, qualunque overshoot di yaw
+                                #       a velocità alta è difficile da recuperare.
+
+    # ── Pre-sterzo prima degli archi ──────────────────────────────────
+    # Tra un arco e l'altro c'è un segmento PRE_STEER a vel=0 che dà
+    # tempo al servo di pre-posizionarsi. Anche con tau_servo=0 il
+    # codice aspetta comunque che la macchina sia ferma (|vx| < soglia)
+    # prima di partire col nuovo arco — gate di sicurezza per le
+    # inversioni di marcia. Aumenta tau_servo (es. 0.05–0.10) se vedi
+    # che il servo non fa in tempo a ruotare prima che parta l'arco.
+    tau_servo:          0.0     # [s] attesa addizionale dopo lo stop fisico
+
+    # ── Tolleranze sui trigger ────────────────────────────────────────
+    # I segmenti finiscono quando una condizione (X_LOCAL o YAW_REL)
+    # è soddisfatta entro la sua tolleranza.
+    pos_tol:            0.03    # [m]   tolleranza sui trigger X_LOCAL
+                                #       (POSITIONING, EXIT_CLEAR)
+    yaw_tol_deg:        1.0     # [deg] tolleranza YAW_REL durante ENTRATA.
+                                #       Stretta perché qui la precisione conta:
+                                #       theta1/theta2 determinano la geometria
+                                #       finale del parcheggio.
+    exit_yaw_tol_deg:   3.0     # [deg] tolleranza YAW_REL durante USCITA.
+                                #       Più larga perché ARC_OUT_3 fatica a
+                                #       chiudere a 0° con drift EKF / asimmetrie.
+                                #       Aumenta a 5° se l'uscita non termina mai.
+
+    # ─────────────────────────────────────────────────────────────────
+    # ENTRATA DESTRA
+    # ─────────────────────────────────────────────────────────────────
+    # x_start: dove si ferma POSITIONING e inizia ARC_1.
+    #   Se l'auto entra "corta" (rischia di toccare la linea posteriore)
+    #     → aumenta x_start.
+    #   Se entra "lunga" (rischia la linea anteriore) → riduci x_start.
+    #
+    # theta1: angolo massimo che la macchina raggiunge in fondo ad ARC_1.
+    #   Più grande → entra più in obliquo nello slot.
+    #   Più piccolo → entrata più "morbida" ma serve più spazio davanti.
+    #
+    # theta2: angolo residuo alla transizione ARC_2 → ARC_3.
+    #   Tipicamente piccolo (5–15°): è quanto resta da raddrizzare con
+    #   l'ultimo arco in avanti. Se ARC_3 fatica → riduci theta2.
+    #
+    # R1/R2/R3: raggi dei tre archi. Default = R minimo del veicolo.
+    #   Aumenta un singolo R per "sterzare di meno" su quell'arco
+    #   (ma poi devi ritarare anche theta o x_start per chiudere).
+    enter_right_x_start:          1.11 #1.18
+    enter_right_theta1_deg:       38.0 #33.0
+    enter_right_theta2_deg:       12.0
+    enter_right_R1:               0.65
+    enter_right_R2:               0.65
+    enter_right_R3:               0.65
+
+    # ─────────────────────────────────────────────────────────────────
+    # ENTRATA SINISTRA (stessa logica, valori indipendenti)
+    # ─────────────────────────────────────────────────────────────────
+    enter_left_x_start:           1.11 #1.18
+    enter_left_theta1_deg:        38.0 #43.0
+    enter_left_theta2_deg:        12.0
+    enter_left_R1:                0.65
+    enter_left_R2:                0.65
+    enter_left_R3:                0.65
+
+    # ─────────────────────────────────────────────────────────────────
+    # USCITA DESTRA
+    # ─────────────────────────────────────────────────────────────────
+    # theta1: angolo a cui arriva ARC_OUT_2 (corrisponde all'inversione
+    #   ARC_OUT_2 → ARC_OUT_3, simmetrico a theta1 dell'entrata).
+    #
+    # theta2: angolo intermedio raggiunto da ARC_OUT_1 (simmetrico a
+    #   theta2 dell'entrata).
+    #
+    # x_clear: distanza in avanti percorsa dritta dopo ARC_OUT_3, prima
+    #   di restituire il controllo al lanekeeping. Aumenta se la macchina
+    #   esce ancora storta dallo slot e serve spazio per riallinearsi.
+    #
+    # R1/R2/R3: raggi dei tre archi di uscita.
+    exit_right_theta1_deg:        37.0 #34.0
+    exit_right_theta2_deg:        7.0
+    exit_right_x_clear:           1.0 #1.15
+    exit_right_R1:                0.6 #0.65
+    exit_right_R2:                0.65
+    exit_right_R3:                0.65
+
+    # ─────────────────────────────────────────────────────────────────
+    # USCITA SINISTRA
+    # ─────────────────────────────────────────────────────────────────
+    exit_left_theta1_deg:         41.0
+    exit_left_theta2_deg:         8.0
+    exit_left_x_clear:            0.9
+    exit_left_R1:                 0.6 #0.65
+    exit_left_R2:                 0.65
+    exit_left_R3:                 0.65
+
+# [17/12] Griglia di occupazione e stalli liberi/occupati (occupancy_grid_node, avviato da parking.launch.py)
+occupancy_grid_node:
+  ros__parameters:
+    bev_px_per_m:   240.0
+    bev_x0:         0.405
+    occ_min_cm2:    150.0
+    obj_min_cm2:    100.0
+    stallo_L:       0.77
+    stallo_D:       0.36
+    save_dir:       "~/grid_testing/out"

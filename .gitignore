@@ -1,0 +1,36 @@
+# Tutto escluso, poi si riammettono codice, configurazioni e documentazione.
+*
+!*/
+!.gitignore
+!*.py
+!*.md
+!*.yaml
+!*.sh
+!*.ps1
+# mappe del planner: servono per farlo girare
+!planning/planner_s/mappe/**/*.png
+# pacchetto ROS 2: file di build necessari
+!auto/**/package.xml
+!auto/**/setup.cfg
+!auto/parking_maneuver/resource/*
+
+# mai nel repo: dati, risultati, repo dell'auto, file generati
+bags/
+documenti/
+calibrazione/**/lente*/
+calibrazione/**/bev/
+**/risultati/
+**/out*/
+**/frames_*/
+**/cache/
+**/__pycache__/
+**/*.pyc
+perception/allineamento_bev/calibrazione/
+calibrazione/materiale_team_20261201/
+
+
+# note di lavoro e strumenti interni (non servono a riprodurre)
+TASK_*.md
+codice_auto/
+auto/invia_su_jetson.ps1
+auto/parking_maneuver/docs/node_prompt.md

@@ -1,0 +1,9 @@
+# Misure a nastro del 10/12/2026 (lati interni del nastro). "alto" = piu' lontano nel verso di marcia = stallo 2.
+nastro_m: 0.0145
+corsia_interna_m: 0.35
+stalli_interni_m:            # lunghezza x profondita'
+  S1: [0.77, 0.348]          # in basso a sinistra
+  S2: [0.76, 0.345]          # in alto a sinistra
+  D1: [0.73, 0.34]           # in basso a destra
+  D2: [0.80, 0.35]           # in alto a destra
+note: stalli dello stesso lato separati solo dal nastro; linea di corsia continua lungo gli stalli

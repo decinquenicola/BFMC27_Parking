@@ -1,0 +1,12 @@
+# Parametri del veicolo (auto 2) – misure fornite dal team il 10/12/2026
+passo_m: 0.26                 # interasse
+larghezza_m: 0.20
+lunghezza_m: 0.42
+asse_post_a_paraurti_post_m: 0.09
+asse_post_a_paraurti_ant_m: 0.34
+raggio_minimo_m: 0.60         # misurato (curvatura massima 1/0.60)
+velocita_manovra_mps: 0.15
+# stime, da misurare
+velocita_sterzo_deg_s: 47.0   # servo: circa 1 s da fine corsa a fine corsa
+margine_sicurezza_m: 0.02     # distanza minima ingombro - linee
+margine_curvatura: 0.9        # si usa al massimo il 90% della curvatura massima

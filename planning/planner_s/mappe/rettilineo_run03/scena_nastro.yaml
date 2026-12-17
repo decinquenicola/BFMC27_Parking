@@ -1,0 +1,128 @@
+mappa: mappe/rettilineo_run03
+scala: nastro
+mm_per_px:
+- 3.7344
+- 3.7344
+dimensione_px:
+- 533
+- 1102
+nastro_m: 0.0145
+riferimento: origine pixel in basso a sinistra; X a destra, Y in alto (verso di marcia);
+  metri Stalli rettangolari dalle misure a nastro; posizione dalla mappa.
+corsia:
+  linea_sinistra:
+  - - 0.8267
+    - 0.4235
+  - - 0.7052
+    - 3.421
+  linea_destra:
+  - - 1.1909
+    - 0.4382
+  - - 1.0694
+    - 3.4358
+  larghezza_centri_m: 0.3645
+stalli:
+- id: S1
+  lato: sinistra
+  angoli_m:
+  - - 0.7943
+    - 1.2234
+  - - 0.4321
+    - 1.2087
+  - - 0.4003
+    - 1.9926
+  - - 0.7625
+    - 2.0073
+  centro_m:
+  - 0.5973
+  - 1.608
+  heading_rad: 1.6113
+  lunghezza_centri_m: 0.7845
+  profondita_centri_m: 0.3625
+  lunghezza_interna_m: 0.77
+  profondita_interna_m: 0.348
+  copertura_lati:
+    trasversale_1: 1.0
+    trasversale_2: 1.0
+    esterno: 1.0
+    lato_corsia: 1.0
+  confidenza: 1.0
+  completo: true
+- id: S2
+  lato: sinistra
+  angoli_m:
+  - - 0.7625
+    - 2.0073
+  - - 0.4033
+    - 1.9927
+  - - 0.3719
+    - 2.7666
+  - - 0.7311
+    - 2.7811
+  centro_m:
+  - 0.5672
+  - 2.3869
+  heading_rad: 1.6113
+  lunghezza_centri_m: 0.7745
+  profondita_centri_m: 0.3595
+  lunghezza_interna_m: 0.76
+  profondita_interna_m: 0.345
+  copertura_lati:
+    trasversale_1: 1.0
+    trasversale_2: 1.0
+    esterno: 1.0
+    lato_corsia: 1.0
+  confidenza: 1.0
+  completo: true
+- id: D1
+  lato: destra
+  angoli_m:
+  - - 1.1585
+    - 1.237
+  - - 1.5127
+    - 1.2513
+  - - 1.4826
+    - 1.9952
+  - - 1.1284
+    - 1.9809
+  centro_m:
+  - 1.3206
+  - 1.6161
+  heading_rad: 1.6113
+  lunghezza_centri_m: 0.7445
+  profondita_centri_m: 0.3545
+  lunghezza_interna_m: 0.73
+  profondita_interna_m: 0.34
+  copertura_lati:
+    trasversale_1: 1.0
+    trasversale_2: 1.0
+    esterno: 1.0
+    lato_corsia: 1.0
+  confidenza: 1.0
+  completo: true
+- id: D2
+  lato: destra
+  angoli_m:
+  - - 1.1284
+    - 1.9809
+  - - 1.4926
+    - 1.9956
+  - - 1.4596
+    - 2.8095
+  - - 1.0954
+    - 2.7947
+  centro_m:
+  - 1.294
+  - 2.3952
+  heading_rad: 1.6113
+  lunghezza_centri_m: 0.8145
+  profondita_centri_m: 0.3645
+  lunghezza_interna_m: 0.8
+  profondita_interna_m: 0.35
+  copertura_lati:
+    trasversale_1: 1.0
+    trasversale_2: 1.0
+    esterno: 1.0
+    lato_corsia: 1.0
+  confidenza: 1.0
+  completo: true
