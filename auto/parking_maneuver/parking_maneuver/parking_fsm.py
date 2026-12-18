@@ -21,7 +21,7 @@ from std_msgs.msg import String, Float64, Bool
 from sensor_msgs.msg import LaserScan, Image
 import numpy as np
 import cv2
-from nav_msgs.msg import Odometry
+from nav_msgs.msg import OccupancyGrid, Odometry
 from geometry_msgs.msg import Twist
 from custom_msgs.msg import MotionControl, ParkingInput
 
@@ -42,6 +42,21 @@ class ParkingFSM(Node):
         super().__init__('parking_fsm')
 
         # ── Parameters ────────────────────────────────────────
+        self.declare_parameter('grid_lane_half_m', 0.18)
+        self.declare_parameter('grid_slot_depth_m', 0.36)
+        self.declare_parameter('grid_max_age_s', 1.0)
+        self.declare_parameter('grid_boundary_margin_m', 0.02)
+        self.declare_parameter('grid_min_free_fraction', 0.60)
+        # x0/x1 sono in _fwd_dist (vx integrata * 0.974), la griglia e' nella posa odom non corretta:
+        # sulle bag del 16/12 spostamento_odom / _fwd_dist = 1.023-1.029 -> 1/0.974
+        self.declare_parameter('grid_fwd_to_odom', 1.0 / 0.974)
+        # valutazione a fine zona con lo slot non ancora superato: frazione libera richiesta (prima 1.0)
+        self.declare_parameter('grid_end_min_free_fraction', 0.80)
+        self._grid = None
+        self._grid_start_ns = None
+        self._mapping_origin = None
+        self._odom_pose = None
+        self.create_subscription(OccupancyGrid, '/grid/obstacles', self._cb_grid, 10)
         self.declare_parameter('mapping_vel', 0.15)
         self.declare_parameter('control_rate_hz', 50.0)
         self.declare_parameter('odom_timeout_sec', 1.0)
@@ -246,6 +261,10 @@ class ParkingFSM(Node):
             dt = (now - self.last_odom_time).nanoseconds / 1e9
             vx = msg.twist.twist.linear.x
             self._fwd_dist += vx * dt * 0.974
+        p = msg.pose.pose.position
+        q = msg.pose.pose.orientation
+        yaw = math.atan2(2 * (q.w*q.z + q.x*q.y), 1 - 2 * (q.y*q.y + q.z*q.z))
+        self._odom_pose = (p.x, p.y, yaw) if msg.header.frame_id == 'odom' else None
         self.last_odom_time = now
 
         if LOG_YAW and self.state != State.IDLE:
@@ -343,6 +362,16 @@ class ParkingFSM(Node):
 
         if (self._solid_since_fwd is not None
                 and self._fwd_dist - self._solid_since_fwd >= self.zone_end_dist_m):
+            # Prima di chiudere valuta il candidato gia' rilevato con le misure disponibili.
+            # Il limite massimo di distanza mantiene la priorita'.
+            if (self._pending_slot is not None and self._fwd_dist <= limit
+                    and self._slots_evaluated < self.n_slot_pairs):
+                early = self._forward_dist() < self._pending_slot[1]
+                self._waiting_past_slot = False
+                self.get_logger().info('[SLOT] Valutazione finale del candidato a fine zona')
+                self._evaluate_slot(require_full_coverage=early)
+                if self.state != State.MAPPING:
+                    return
             self._abort_mapping(
                 f'linee continue da {self._fwd_dist - self._solid_since_fwd:.2f}m, '
                 f'zona parcheggi terminata')
@@ -546,7 +575,69 @@ class ParkingFSM(Node):
     # SLOT EVALUATION
     # ══════════════════════════════════════════════════════════
 
-    def _evaluate_slot(self):
+    def _cb_grid(self, msg):
+        if self.state == State.MAPPING:
+            self._grid = msg
+
+    def _slot_grid_status(self, x0, x1, side, require_full_coverage=False):
+        grid = self._grid
+        origin = self._mapping_origin
+        if grid is None or origin is None or grid.header.frame_id != 'odom':
+            return 'UNKNOWN'
+        stamp = grid.header.stamp.sec * 10**9 + grid.header.stamp.nanosec
+        max_age = self.get_parameter('grid_max_age_s').value
+        age = (self.get_clock().now().nanoseconds - stamp) / 1e9
+        if stamp <= self._grid_start_ns or not 0 <= age <= max_age:
+            return 'UNKNOWN'
+        info = grid.info
+        w, h, res = info.width, info.height, info.resolution
+        gx, gy = info.origin.position.x, info.origin.position.y
+        q = info.origin.orientation
+        if (w < 1 or h < 1 or not 0 < res <= 0.1 or len(grid.data) != w*h
+                or any(abs(v) > 1e-6 for v in (q.x, q.y, q.z))
+                or abs(abs(q.w) - 1) > 1e-6):
+            return 'UNKNOWN'
+        ox, oy, yaw = origin
+        k = self.get_parameter('grid_fwd_to_odom').value
+        x0, x1 = x0 * k, x1 * k
+        c, s = math.cos(yaw), math.sin(yaw)
+        lane = self.get_parameter('grid_lane_half_m').value
+        depth = self.get_parameter('grid_slot_depth_m').value
+        if not (x0 < x1 and lane > 0 and depth > 0):
+            return 'UNKNOWN'
+        # Includi tutta la cella e una fascia sui bordi dello stallo.
+        # Una cella sulla separazione longitudinale conta per entrambi gli stalli.
+        margin = self.get_parameter('grid_boundary_margin_m').value
+        if not math.isfinite(margin) or margin < 0:
+            return 'UNKNOWN'
+        cell_extent = 0.5 * res * (abs(c) + abs(s))
+        padding = margin + cell_extent
+        corners = [(ox + c*x - s*side*y, oy + s*x + c*side*y)
+                   for x in (x0 - padding, x1 + padding)
+                   for y in (lane - padding, lane + depth + padding)]
+        cols = [(x-gx)/res for x, _ in corners]
+        rows = [(y-gy)/res for _, y in corners]
+        if min(cols) < 0 or max(cols) >= w or min(rows) < 0 or max(rows) >= h:
+            return 'UNKNOWN'
+        free = total = 0
+        for row in range(math.floor(min(rows)), math.floor(max(rows)) + 1):
+            dy = gy + (row + 0.5)*res - oy
+            for col in range(math.floor(min(cols)), math.floor(max(cols)) + 1):
+                dx = gx + (col + 0.5)*res - ox
+                along = c*dx + s*dy
+                across = side*(-s*dx + c*dy)
+                value = grid.data[row*w + col]
+                if (value >= 65 and x0 - padding <= along <= x1 + padding
+                        and lane - padding <= across <= lane + depth + padding):
+                    return 'OCCUPIED'
+                if x0 <= along <= x1 and lane <= across <= lane + depth:
+                    total += 1
+                    free += value == 0
+        threshold = self.get_parameter(
+            'grid_end_min_free_fraction' if require_full_coverage else 'grid_min_free_fraction').value
+        return 'FREE' if total and free / total >= threshold else 'UNKNOWN'
+
+    def _evaluate_slot(self, require_full_coverage=False):
         if self._pending_slot is None:
             return
 
@@ -565,6 +656,12 @@ class ParkingFSM(Node):
 
         free_r = not self._has_overlap(x0, x1, segs_r)
         free_l = not self._has_overlap(x0, x1, segs_l)
+
+        grid_r = self._slot_grid_status(x0, x1, -1, require_full_coverage) if free_r else 'OCCUPIED'
+        grid_l = self._slot_grid_status(x0, x1, +1, require_full_coverage) if free_l else 'OCCUPIED'
+        self.get_logger().info(f'[GRID] right={grid_r} left={grid_l}')
+        free_r = free_r and grid_r == 'FREE'
+        free_l = free_l and grid_l == 'FREE'
 
         self._slots_evaluated += 1
 
@@ -663,6 +760,9 @@ class ParkingFSM(Node):
     # ══════════════════════════════════════════════════════════
 
     def _reset_mapping(self):
+        self._grid_start_ns = self.get_clock().now().nanoseconds
+        self._mapping_origin = self._odom_pose
+        self._grid = None
         self._fwd_dist = 0.0
         self.lines.clear()
         self.obstacles_r.clear()
