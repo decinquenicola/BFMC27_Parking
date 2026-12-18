@@ -218,8 +218,8 @@ occupancy_grid_node:
   ros__parameters:
     bev_px_per_m:   240.0
     bev_x0:         0.405
-    occ_min_cm2:    150.0
-    obj_min_cm2:    100.0
+    occ_min_cm2:    4.0     # [cm2] basta una cella occupata (2x2 cm) per dire OCCUPATO (18/12)
+    obj_min_cm2:    4.0     # [cm2] (18/12)
     stallo_L:       0.77
     stallo_D:       0.36
     save_dir:       "~/grid_testing/out"
