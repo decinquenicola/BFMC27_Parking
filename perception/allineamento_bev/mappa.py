@@ -49,11 +49,11 @@ for run in RUNS:
     ax.imshow(cv2.cvtColor(mos, cv2.COLOR_BGR2RGB), extent=[xmin, xmin+CW*RES, ymax-CH*RES, ymax])
     for ps, col in [('avanti', 'tab:blue'), ('retro', 'tab:red'), ('ferma', 'gray')]:
         m = fase == ps
-        ax.plot(Pr[m, 0], Pr[m, 1], '.', ms=2.5, color=col, label=f'asse posteriore – {ps} (camera)')
-    ax.plot(Por[:, 0], Por[:, 1], '--', color='k', lw=0.8, alpha=0.6, label='asse posteriore – odometria')
+        ax.plot(Pr[m, 0], Pr[m, 1], '.', ms=2.5, color=col, label=f'asse posteriore - {ps} (camera)')
+    ax.plot(Por[:, 0], Por[:, 1], '--', color='k', lw=0.8, alpha=0.6, label='asse posteriore - odometria')
     ax.plot(Pr[0, 0], Pr[0, 1], 'go', ms=7, label='partenza'); ax.plot(Pr[-1, 0], Pr[-1, 1], 'rs', ms=7, label='arrivo')
     ax.set_xticks(np.arange(math.floor(xmin*2)/2, xmax, 0.5)); ax.set_yticks(np.arange(math.floor(ymin*2)/2, ymax, 0.5)); ax.grid(alpha=0.4)
     ax.set_xlabel('x [m] (direzione iniziale)'); ax.set_ylabel('y [m]'); ax.set_aspect('equal')
-    ax.set_title(f'{run} – mappa del pavimento ({g["cfg"]["nome"]}, pose: IMU + phaseCorrelate + ECC traslazione, {RES*1000:.0f} mm/px)')
+    ax.set_title(f'{run} - mappa del pavimento ({g["cfg"]["nome"]}, pose: IMU + phaseCorrelate + ECC traslazione, {RES*1000:.0f} mm/px)')
     ax.legend(fontsize=7, loc='best'); fig.tight_layout(); fig.savefig(f'{RISU}/mappa_annotata_{run}.png', dpi=110); plt.close(fig)
     print(run, f'mappa {CW}x{CH} px = {CW*RES:.2f} x {CH*RES:.2f} m', flush=True)

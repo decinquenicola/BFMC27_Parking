@@ -1,5 +1,5 @@
 """
-parking_fsm.py — Clean ROS2 parking FSM node (mapping-only phase).
+Clean ROS2 parking FSM node (mapping-only phase).
 
 FSM: IDLE → MAPPING → MAPPING_DONE
 
@@ -108,7 +108,7 @@ class ParkingFSM(Node):
         self.last_odom_time = None
         self._fwd_dist = 0.0
 
-        # Raggio dal lane keeping (/lanekeeping/cmd_vel) — la velocità in MAPPING resta mapping_vel
+        # Raggio dal lane keeping (/lanekeeping/cmd_vel); la velocità in MAPPING resta mapping_vel
         self.lanekeeping_radius = 9.0
 
         # ── Line detection state ──────────────────────────────
@@ -240,7 +240,7 @@ class ParkingFSM(Node):
 
     def _cb_state(self, msg: String):
         if msg.data == 'parking' and self.state == State.IDLE:
-            self.get_logger().info('Parking activated — starting MAPPING')
+            self.get_logger().info('Parking activated, starting MAPPING')
             # Lock decision
             self.pub_lock.publish(String(data='parking'))
             # Reset mapping data
@@ -552,7 +552,7 @@ class ParkingFSM(Node):
             self.get_logger().info(
                 f'[OBS] {side} START at fwd={obs_start:.3f}')
 
-        # Obstacle end — usa cand_end (prima lettura libera), non pos corrente
+        # Obstacle end: usa cand_end (prima lettura libera), non pos corrente
         if clr >= end_conf and in_obs:
             obs_end = cand_end if cand_end is not None else pos
             segments.append((obs_start, obs_end))

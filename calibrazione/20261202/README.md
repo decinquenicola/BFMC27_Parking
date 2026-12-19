@@ -1,4 +1,4 @@
-# Calibrazione camera auto 2 – 02/12/2026
+# Calibrazione camera auto 2 (02/12/2026)
 
 ## File da usare
 - `risultati/camera_calibration_auto2_PROPOSTA.yaml`: sostituisce `cam0_publisher/calib/camera_calibration.yaml` (stesso formato, letto dal launch). Cambia solo `perspective_matrix` (bev_matrix); dimensioni 328x153 e 4.26 mm/px invariate.

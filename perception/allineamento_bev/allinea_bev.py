@@ -218,7 +218,7 @@ if CMD == 'catena':
         for P, nome, st in [(Ro, 'odometria', '--'), (Rc, 'camera (pre-allineata + phaseCorrelate)', '-')]:
             for ps, col in [('andata', 'tab:blue'), ('retro', 'tab:red'), ('uscita', 'tab:green'), ('altro', 'gray')]:
                 m = passo == ps
-                if m.any(): ax[0].plot(P[m, 0], P[m, 1], st, color=col, lw=1.2, label=f'{nome} – {ps}')
+                if m.any(): ax[0].plot(P[m, 0], P[m, 1], st, color=col, lw=1.2, label=f'{nome} - {ps}')
         ax[0].set_aspect('equal'); ax[0].grid(); ax[0].legend(fontsize=7); ax[0].set_xlabel('x lungo strada [m]'); ax[0].set_ylabel('y [m]'); ax[0].set_title(f'{run}: traiettorie (asse posteriore)')
         tt = d['t'][sel]-d['t'][0]; ax[1].plot(tt, (Rc[:, 1]-Ro[:, 1])*100, label='dy camera − odometria'); ax[1].plot(tt, (Rc[:, 0]-Ro[:, 0])*100, label='dx camera − odometria')
         for ps, col in [('retro', 'tab:red')]:
@@ -286,7 +286,7 @@ if CMD == 'laterale':
                     ax.plot(xs, [fit[ps][0]+fit[ps][1]*x for x in xs], col+'-', lw=1)
             for ps, col in [('andata', 'Reds'), ('uscita', 'Greens')]:
                 yy, xx = np.nonzero(M[ps]); ax.scatter(xmin+xx*RES, ymax-yy*RES, s=0.2, c=col[0].lower() if False else ('red' if ps == 'andata' else 'green'), alpha=0.3)
-            ax.axvspan(xmin+c0*RES, xmin+c1*RES, color='y', alpha=0.1); ax.set_title(f'{run} – {nome}: linee lungo strada (rosso andata, verde uscita) e rette robuste'); ax.grid(); ax.set_aspect('equal'); ax.set_xlabel('x [m]'); ax.set_ylabel('y [m]')
+            ax.axvspan(xmin+c0*RES, xmin+c1*RES, color='y', alpha=0.1); ax.set_title(f'{run} - {nome}: linee lungo strada (rosso andata, verde uscita) e rette robuste'); ax.grid(); ax.set_aspect('equal'); ax.set_xlabel('x [m]'); ax.set_ylabel('y [m]')
         fig.tight_layout(); fig.savefig(f'{OUT}/laterale_{run}.png', dpi=80); plt.close(fig)
     with open(f'{OUT}/laterale_' + '_'.join(RUNS) + '.csv', 'w', newline='') as fh:
         w = csv.DictWriter(fh, list(righe[0].keys())); w.writeheader(); w.writerows(righe)

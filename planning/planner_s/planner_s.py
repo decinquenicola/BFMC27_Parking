@@ -1,4 +1,4 @@
-"""Membro B – planner offline del parcheggio parallelo a S in retromarcia (curve di Bezier).
+"""Planner offline del parcheggio parallelo a S in retromarcia (curve di Bezier).
 Uso: python3 planner_s.py <scena.yaml> [stallo|tutti] [cubica|quintica|entrambe]
 Riferimento locale per ogni stallo: x lungo la corsia (verso di marcia), y verso lo stallo; y=0 = linea di corsia lato stallo.
 La traiettoria e' quella dell'asse posteriore (modello bicicletta: kappa = tan(delta)/passo)."""
@@ -191,7 +191,7 @@ if __name__ == '__main__':
                 ax[1].plot(r['s'], r['k'], label='curvatura'); ax[1].axhline(KMAX, ls='--', c='r'); ax[1].axhline(-KMAX, ls='--', c='r', label='limite (90% di 1/R)')
                 ax[1].set_xlabel('s [m]'); ax[1].set_ylabel('1/m'); ax[1].legend(); ax[1].grid()
             ax[0].set_aspect('equal'); ax[0].grid(alpha=0.3); ax[0].set_xlabel('x lungo la corsia [m]'); ax[0].set_ylabel('y verso lo stallo [m]')
-            ax[0].set_title(f"{st['id']} ({st['lato']}) – altri stalli {R['scenario']} – {riga['curva']}" + (f" – sconfino {sconf_cm:g} cm" if sconf_cm > 0 else '') + f": {R['status']}", fontsize=10)
+            ax[0].set_title(f"{st['id']} ({st['lato']}) - altri stalli {R['scenario']} - {riga['curva']}" + (f" - sconfino {sconf_cm:g} cm" if sconf_cm > 0 else '') + f": {R['status']}", fontsize=10)
             if R['status'] == 'OK': ax[0].legend(loc='lower right', fontsize=8)
             if sp is not None: ax[0].set_xlim(-0.9, R['L'] + 1.9); ax[0].set_ylim(-R['Wc'] - 0.45, R['D'] + 0.1)
             fig.tight_layout(); fig.savefig(f'{out_dir}/piano_{nome}.png', dpi=90); plt.close(fig)

@@ -1,4 +1,4 @@
-# Bag del 10/12/2026 (auto 2) – cosa c'è e cosa fa la macchina
+# Bag del 10/12/2026 (auto 2)
 
 ## Script
 - `fasi_manovra.py <bag>...`: per ogni fase della FSM di parcheggio riporta durata, distanza con segno, sterzo e variazione di yaw. Risultati in `fasi_manovra.txt`.
@@ -17,8 +17,8 @@
    - ARC_1: retro, R = 0,65;
    - ARC_2: retro, R = 0,65 di segno opposto;
    - ARC_3: avanti, R = 0,65 (la correzione).
-   Quindi la baseline è **retro a S + un tratto in avanti**: 0,58–0,63 m, poi 0,34–0,42 m, poi 0,13–0,16 m.
-4. **Sterzo:** il servo satura a circa ±20°. Il raggio comandato di 0,65 m non viene raggiunto: la curvatura reale vale circa 1,13–1,16 1/m a sinistra (R circa 0,87 m) e circa 1,43 1/m a destra (R circa 0,70 m).
+   Quindi la baseline è **retro a S + un tratto in avanti**: 0,58-0,63 m, poi 0,34-0,42 m, poi 0,13-0,16 m.
+4. **Sterzo:** il servo satura a circa ±20°. Il raggio comandato di 0,65 m non viene raggiunto: la curvatura reale vale circa 1,13-1,16 1/m a sinistra (R circa 0,87 m) e circa 1,43 1/m a destra (R circa 0,70 m).
    Le finestre misurate sono poche (23), quindi è una stima da confermare con più dati.
 
 ## Interfaccia per un nostro planner

@@ -35,4 +35,4 @@ calibrazione/materiale_team_20261201/
 TASK_*.md
 codice_auto/
 auto/invia_su_jetson.ps1
-auto/parking_maneuver/docs/node_prompt.md
+auto/parking_maneuver/docs/

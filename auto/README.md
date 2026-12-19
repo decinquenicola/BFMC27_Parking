@@ -1,16 +1,11 @@
-# auto/parking_maneuver – pacchetto ROS 2 del parcheggio
+# auto
 
-Il pacchetto che gira sull'auto, nello stato del 17/12/2026. Rispetto alla versione di partenza contiene:
-- **Fine zona parcheggi da tratteggio** (`parking_fsm.py`): durante MAPPING conta i trattini nella maschera BEV. Con una media mobile di 1 s ≥ 8 la regola si arma; con ≤ 3 per 0,30 m la mappatura si chiude. Parametri `zone_end_*`.
-- **`occupancy_grid_node`**:
-  - griglia LiDAR + linee accumulata solo durante MAPPING;
-  - stalli provvisori ogni secondo e definitivi a fine MAPPING (anche se la mappatura si chiude con IDLE);
-  - soglie di occupazione `occ_min_cm2` = 150 e `obj_min_cm2` = 100;
-  - scala BEV `bev_px_per_m` = 240;
-  - avvio da `parking.launch.py` (argomento `occupancy_grid:=false` per escluderlo).
+`parking_maneuver/` è il pacchetto ROS 2 del parcheggio così come gira sull'auto (descrizione in `parking_maneuver/README.md`). Rispetto alla versione di partenza del team:
+- `parking_fsm` chiude la mappatura quando il tratteggio della corsia diventa linea continua (parametri `zone_end_*`);
+- `parking_fsm` sceglie uno stallo solo se è libero anche per la griglia di occupazione (parametri `grid_*`), oltre che per i raggi LiDAR laterali;
+- `occupancy_grid_node` accumula la griglia solo durante MAPPING, pubblica gli stalli provvisori ogni secondo e quelli definitivi a fine mappatura; uno stallo è OCCUPATO da 4 cm² di celle occupate (`occ_min_cm2`, `obj_min_cm2`).
 
-## Compilazione
+Compilazione sull'auto:
 ```bash
 colcon build --symlink-install --packages-select parking_maneuver
 ```
-Richiede `custom_msgs` (ParkingInput, MotionControl) dello stack del veicolo.

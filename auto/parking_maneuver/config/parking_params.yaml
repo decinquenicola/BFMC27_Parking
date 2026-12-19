@@ -1,5 +1,5 @@
 # =====================================================================
-# parking_params.yaml — Configurazione manovra di parcheggio
+# Configurazione della manovra di parcheggio
 # =====================================================================
 # Due nodi:
 #   parking_fsm          → mappatura: trova lo slot libero scansionando
@@ -16,7 +16,7 @@
 
 
 # =====================================================================
-# parking_fsm — Mappatura slot
+# parking_fsm: mappatura degli slot
 # =====================================================================
 parking_fsm:
   ros__parameters:
@@ -81,7 +81,7 @@ parking_fsm:
 
 
 # =====================================================================
-# parking_executioner — Esecuzione manovra a 3 archi
+# parking_executioner: manovra a 3 archi
 # =====================================================================
 # La manovra è simmetrica: entrata e uscita sono fatte di 3 archi
 # ciascuna, ognuno con il proprio raggio. I parametri sono separati
@@ -127,8 +127,8 @@ parking_executioner:
     # Tra un arco e l'altro c'è un segmento PRE_STEER a vel=0 che dà
     # tempo al servo di pre-posizionarsi. Anche con tau_servo=0 il
     # codice aspetta comunque che la macchina sia ferma (|vx| < soglia)
-    # prima di partire col nuovo arco — gate di sicurezza per le
-    # inversioni di marcia. Aumenta tau_servo (es. 0.05–0.10) se vedi
+    # prima di partire col nuovo arco, per sicurezza nelle
+    # inversioni di marcia. Aumenta tau_servo (es. 0.05-0.10) se vedi
     # che il servo non fa in tempo a ruotare prima che parta l'arco.
     tau_servo:          0.0     # [s] attesa addizionale dopo lo stop fisico
 
@@ -159,7 +159,7 @@ parking_executioner:
     #   Più piccolo → entrata più "morbida" ma serve più spazio davanti.
     #
     # theta2: angolo residuo alla transizione ARC_2 → ARC_3.
-    #   Tipicamente piccolo (5–15°): è quanto resta da raddrizzare con
+    #   Tipicamente piccolo (5-15°): è quanto resta da raddrizzare con
     #   l'ultimo arco in avanti. Se ARC_3 fatica → riduci theta2.
     #
     # R1/R2/R3: raggi dei tre archi. Default = R minimo del veicolo.

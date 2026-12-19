@@ -1,5 +1,5 @@
 """
-parking_obstacle_monitor.py — Ostacolo frontale a corto raggio durante il parcheggio.
+Ostacolo frontale a corto raggio durante il parcheggio.
 
 Attivo SOLO quando /current_state == 'parking'. Durante la manovra lo stop
 LiDAR "normale" (behavior_node) è disattivato perché la macchina passa vicino

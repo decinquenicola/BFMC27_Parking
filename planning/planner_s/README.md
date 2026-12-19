@@ -1,8 +1,8 @@
-# Planner di parcheggio a S – Membri A e B (offline)
+# Planner di parcheggio a S (offline)
 
-> **Ruolo (11/12):** è un planner **di base**. Non abbiamo il codice della macchina (niente accesso SSH), quindi serve come riferimento e banco di prova, non come sostituto del planner di bordo.
-> **Da aggiornare:** `raggio_minimo_m` = 0,60 è il valore comandato. Dalle bag del 10/12 il raggio reale con lo sterzo a fine corsa (circa ±20°) risulta circa 0,87 m a sinistra e circa 0,70 m a destra (vedi `analisi/20261210_auto2`).
-> Prova veloce con R = 0,87 m: S1 e D1 del Rettilineo restano risolti (1,10 m), ma il margine scende a 2,2 cm.
+Nota dell'11/12: è un planner di base. Non abbiamo il codice della macchina (niente accesso SSH), quindi serve come riferimento e banco di prova, non come sostituto del planner di bordo.
+Da aggiornare: `raggio_minimo_m` = 0,60 è il valore comandato. Dalle bag del 10/12 il raggio reale con lo sterzo a fine corsa (circa ±20°) risulta circa 0,87 m a sinistra e circa 0,70 m a destra (vedi `analisi/20261210_auto2`).
+Prova veloce con R = 0,87 m: S1 e D1 del Rettilineo restano risolti (1,10 m), ma il margine scende a 2,2 cm.
 
 Aggiornato il 10/12/2026. Lavoro solo sull'auto 2, sulle mappe del Riepilogo Boschina **senza modificarle**.
 
@@ -36,7 +36,7 @@ Aggiornato il 10/12/2026. Lavoro solo sull'auto 2, sulle mappe del Riepilogo Bos
 | Curva, mappa | stallo incompleto | nessuna soluzione | OK 0,95 m, 3,6 cm | stallo incompleto |
 
 - La cubica richiede circa 20° di sterzo da fermo prima di partire.
-- La quintica parte con le ruote dritte, ma è più lunga (1,05–1,17 m) e il margine scende a 2,0–2,6 cm quando gli stalli sono occupati.
+- La quintica parte con le ruote dritte, ma è più lunga (1,05-1,17 m) e il margine scende a 2,0-2,6 cm quando gli stalli sono occupati.
 
 **Stalli 2 (S2, D2):** nell'ultima fase il muso dell'auto taglia l'angolo oltre la fine dello stallo, dal lato dello stallo, dove la mappa non ha né stallo né corsia. Le soluzioni compaiono con questa fascia libera oltre la linea:
 - D2: almeno 10 cm (0,95 m, margine 3,6 cm);

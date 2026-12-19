@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-plot_parking_trajectory.py — Visualizzatore offline della manovra di parcheggio.
+Visualizzatore offline della manovra di parcheggio.
 
 Legge i parametri da config/parking_params.yaml, simula cinematicamente
 la sequenza di segmenti prodotta da park_geometry.build_enter_sequence

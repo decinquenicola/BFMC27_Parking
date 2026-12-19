@@ -1,4 +1,4 @@
-# Analisi bag – indice
+# Analisi delle bag
 
 | Cartella | Giornata | Auto | Bag (in `bags/<data>/`) | Formato |
 |---|---|---|---|---|

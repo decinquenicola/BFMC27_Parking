@@ -1,5 +1,5 @@
 """
-park_geometry.py — Funzioni pure per costruire le sequenze di segmenti
+Funzioni pure per costruire le sequenze di segmenti
 della manovra di parcheggio a 3 archi + stati di pre-sterzata.
 
 Nessuna dipendenza da rclpy: solo dataclass, enum e math. Testabile con
@@ -86,13 +86,13 @@ def build_enter_sequence(p: ParkingParams, park_right: bool) -> List[Segment]:
     """Sequenza di entrata nel parcheggio (3 archi).
 
     Ordine:
-      1. POSITIONING — avanti fino a x_local = enter_x_start (raggio da lanekeeping).
-      2. PRE_STEER_1 — fermo, raggio al valore di ARC_1, per tau_servo secondi.
-      3. ARC_1       — retromarcia, R = -side*R_min, fino a yaw_rel = -side*theta1.
-      4. PRE_STEER_2 — fermo, raggio al valore di ARC_2, per tau_servo secondi.
-      5. ARC_2       — retromarcia, R = +side*R_min, fino a yaw_rel = -side*theta2.
-      6. PRE_STEER_3 — fermo, raggio al valore di ARC_3, per tau_servo secondi.
-      7. ARC_3       — AVANTI, R = -side*R_min, fino a yaw_rel = 0.
+      1. POSITIONING: avanti fino a x_local = enter_x_start (raggio da lanekeeping).
+      2. PRE_STEER_1: fermo, raggio al valore di ARC_1, per tau_servo secondi.
+      3. ARC_1: retromarcia, R = -side*R_min, fino a yaw_rel = -side*theta1.
+      4. PRE_STEER_2: fermo, raggio al valore di ARC_2, per tau_servo secondi.
+      5. ARC_2: retromarcia, R = +side*R_min, fino a yaw_rel = -side*theta2.
+      6. PRE_STEER_3: fermo, raggio al valore di ARC_3, per tau_servo secondi.
+      7. ARC_3: AVANTI, R = -side*R_min, fino a yaw_rel = 0.
                        (avanti perche' in retromarcia con questo raggio yaw_rel
                         si allontanerebbe da 0; in avanti omega ha segno opposto
                         e yaw_rel converge verso 0).
@@ -167,16 +167,16 @@ def build_exit_sequence(p: ParkingParams, park_right: bool) -> List[Segment]:
     """Sequenza di uscita dal parcheggio (3 archi).
 
     Ordine:
-      1. PRE_STEER_1  — fermo, servo al raggio di ARC_OUT_1, per tau_servo secondi.
-      2. ARC_OUT_1    — RETROMARCIA, annulla ARC_3 dell'entrata (che era avanti):
+      1. PRE_STEER_1: fermo, servo al raggio di ARC_OUT_1, per tau_servo secondi.
+      2. ARC_OUT_1: RETROMARCIA, annulla ARC_3 dell'entrata (che era avanti):
                         R = -side*R_min, yaw_rel → -side*theta2.
-      3. PRE_STEER_2  — fermo, servo al raggio di ARC_OUT_2, per tau_servo secondi.
-      4. ARC_OUT_2    — AVANTI, sterzo verso la corsia:
+      3. PRE_STEER_2: fermo, servo al raggio di ARC_OUT_2, per tau_servo secondi.
+      4. ARC_OUT_2: AVANTI, sterzo verso la corsia:
                         R = +side*R_min, yaw_rel → -side*theta1.
-      5. PRE_STEER_3  — fermo, servo al raggio di ARC_OUT_3, per tau_servo secondi.
-      6. ARC_OUT_3    — AVANTI, raddrizza:
+      5. PRE_STEER_3: fermo, servo al raggio di ARC_OUT_3, per tau_servo secondi.
+      6. ARC_OUT_3: AVANTI, raddrizza:
                         R = -side*R_min, yaw_rel → 0.
-      7. EXIT_CLEAR   — avanti dritto fino a car_x >= exit_x_clear.
+      7. EXIT_CLEAR: avanti dritto fino a car_x >= exit_x_clear.
     """
     side = _side_sign(park_right)
     theta1 = math.radians(p.exit_theta1_deg)

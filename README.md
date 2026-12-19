@@ -1,4 +1,4 @@
-# BFMC27 Parking – parcheggio autonomo in parallelo per auto in scala
+# BFMC27 Parking
 
 Progetto del corso *Dynamics and Control of Intelligent Robots and Vehicles* (UNIVPM), basato sulla piattaforma della Bosch Future Mobility Challenge. L'auto è in scala 1:10 con sterzo Ackermann: Jetson Orin Nano, ROS 2 Humble, STM32, LiDAR LD19, IMU BNO055 e camera con vista dall'alto (BEV).
 

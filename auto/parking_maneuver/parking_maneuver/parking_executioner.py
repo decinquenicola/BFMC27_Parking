@@ -1,10 +1,10 @@
 """
-parking_executioner.py — Esecutore della manovra di parcheggio a 3 archi.
+Esecutore della manovra di parcheggio a 3 archi.
 
 Legge i parametri geometrici da `parking_params.yaml`, costruisce la
 sequenza di segmenti tramite `parking_maneuver.park_geometry` e la esegue
 uno stato alla volta mantenendo una posa locale (Line1 = 0, +x avanti,
-+y sinistra — frame matematico CCW-positivo).
++y sinistra, frame matematico CCW-positivo).
 
 Topic:
   IN:
@@ -220,7 +220,7 @@ class ParkingExecutioner(Node):
         self.create_timer(1.0 / self._rate_hz, self._control_loop)
 
         self.get_logger().info(
-            'ParkingExecutioner (arc-based) pronto — '
+            'ParkingExecutioner (arc-based) pronto: '
             'parametri per-side e per-arco (R1/R2/R3) attivi')
 
     # ═════════════════════════════════════════════════════════════
@@ -338,7 +338,7 @@ class ParkingExecutioner(Node):
         self._set_paused(False)
         self._phase = Phase.IDLE
         self._publish_sub_state('IDLE')
-        self.get_logger().info('[FSM] Reset a IDLE — pronto per nuovo parcheggio')
+        self.get_logger().info('[FSM] Reset a IDLE, pronto per nuovo parcheggio')
 
     # ═════════════════════════════════════════════════════════════
     # CALLBACK
@@ -522,7 +522,7 @@ class ParkingExecutioner(Node):
             self._summary.append(
                 (f'{seg.name}_end', self._car_x, self._car_y))
             self.get_logger().info(
-                f'[SEG] {seg.name} completato — '
+                f'[SEG] {seg.name} completato, '
                 f'pos=({self._car_x:.3f}, {self._car_y:.3f})m  '
                 f'yaw_rel={math.degrees(self._yaw_rel()):+.2f}°')
 

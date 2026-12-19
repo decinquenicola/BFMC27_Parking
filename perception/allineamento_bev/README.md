@@ -1,4 +1,4 @@
-# perception/allineamento_bev – Allineamento frame BEV (Membro 2)
+# Allineamento frame BEV
 
 Cartella autosufficiente: script, configurazioni, cache dei fotogrammi, calibrazione e risultati. I percorsi sono relativi a questa cartella.
 
@@ -31,7 +31,7 @@ python3 allinea_bev.py config/bev_calibrata.json laterale run_on_01
 ## Mappa e maschera binaria
 `python3 mappa.py <config> <cartella_catena> run_on_XX` produce, nella cartella della catena (es. `risultati/bev_calibrata_ecc_trasl`):
 - `mappa_run_on_XX.png`: mosaico del pavimento, 4 mm/px; `mappa_annotata_run_on_XX.png`: con assi in metri e traiettorie
-- `maschera_blu_run_on_XX.png`: maschera binaria del nastro blu (255 = nastro; pixel osservato blu in >30% dei frame, tonalità HSV 85–135, saturazione >40, pulizia morfologica, macchie < 10 cm² eliminate)
+- `maschera_blu_run_on_XX.png`: maschera binaria del nastro blu (255 = nastro; pixel osservato blu in >30% dei frame, tonalità HSV 85-135, saturazione >40, pulizia morfologica, macchie < 10 cm² eliminate)
 - `area_osservata_run_on_XX.png`: 255 = pavimento visto dalla camera
 - `mappa_run_on_XX.json`: georeferenziazione (colonna = (x − x_min)/ris, riga = (y_max − y)/ris; origine = asse posteriore alla partenza, x lungo la direzione iniziale)
 - `_verifica_maschera_run_on_XX.png`: maschera sovrapposta alla mappa, per controllo

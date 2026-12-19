@@ -1,4 +1,4 @@
-"""Membro A – stalli dalla maschera binaria della mappa (0/255), senza rettifiche e senza aggiungere linee.
+"""Stalli dalla maschera binaria della mappa (0/255), senza rettifiche e senza aggiungere linee.
 Uso: python3 estrai_stalli.py <cartella_mappa> [dichiarata|fughe]
 Riferimento mappa: origine = pixel in basso a sinistra, X verso destra (colonne), Y verso l'alto (righe), in metri.
 L'auto percorre la mappa dal basso verso l'alto (+Y). Lato 'destra'/'sinistra' = rispetto al verso di marcia."""
