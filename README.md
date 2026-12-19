@@ -29,10 +29,9 @@ Dipendenze Python: `numpy`, `opencv-python`, `matplotlib`, `pyyaml`, `mcap`, `mc
 - **Spazio percorribile:** corsia e stalli; fuori dalla segnaletica l'auto non può andare.
 
 ## Team
-
-Modulo di parcheggio sviluppato all'interno del team BFMC27 (Bosch Future Mobility Challenge, UNIVPM):
+Progetto del corso *Dynamics and Control of Intelligent Robots and Vehicles* (UNIVPM):
 - Nicola De Cinque
 - Lucrezia Bartoletti
 - Nikolas Abbiati
 
-Il resto dello stack dell'auto (lane keeping, controllo, comunicazione con l'STM32) è sviluppato dal team in un repository separato.
+Il resto dello stack dell'auto (lane keeping, controllo, comunicazione con l'STM32) è sviluppato dal team uniMOVEpm.
