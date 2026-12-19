@@ -27,3 +27,12 @@ Dipendenze Python: `numpy`, `opencv-python`, `matplotlib`, `pyyaml`, `mcap`, `mc
 - **Riferimento della mappa:** origine nel pixel in basso a sinistra, X a destra, Y nel verso di marcia, in metri.
 - **Stalli:** S = sinistra, D = destra; 1 = primo stallo incontrato nel verso di marcia.
 - **Spazio percorribile:** corsia e stalli; fuori dalla segnaletica l'auto non può andare.
+
+## Team
+
+Modulo di parcheggio sviluppato all'interno del team BFMC27 (Bosch Future Mobility Challenge, UNIVPM):
+- Nicola De Cinque
+- Lucrezia Bartoletti
+- Nikolas Abbiati
+
+Il resto dello stack dell'auto (lane keeping, controllo, comunicazione con l'STM32) è sviluppato dal team in un repository separato.
