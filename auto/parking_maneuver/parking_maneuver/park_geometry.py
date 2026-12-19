@@ -5,7 +5,7 @@ della manovra di parcheggio a 3 archi + stati di pre-sterzata.
 Nessuna dipendenza da rclpy: solo dataclass, enum e math. Testabile con
 pytest senza ROS2.
 
-Design: vedi `docs/arc_based_parking_redesign.md`.
+Perché archi e non Bézier: `docs/manovra_ad_archi.md`.
 """
 
 from __future__ import annotations
@@ -250,7 +250,7 @@ def compute_slot_to_params(R_min: float, y_target: float, x_target: float) -> di
     """Data la geometria dello slot (y offset laterale e x centro longitudinale),
     calcola i parametri che vanno copiati nel YAML (per manovra a 2 archi).
 
-    Formule (vedi redesign doc § 3.6):
+    Formule (vedi docs/manovra_ad_archi.md):
         theta1 = arccos(1 - y_target / (2 * R_min))
         x_start = x_target + 2 * R_min * sin(theta1)
 

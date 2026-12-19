@@ -32,6 +32,8 @@ uscita:  PRE_STEER_1, ARC_OUT_1 (retro), PRE_STEER_2, ARC_OUT_2, PRE_STEER_3, AR
 - Nei PRE_STEER l'auto è ferma e il servo si porta al raggio dell'arco successivo.
 - Alla fine dell'uscita il nodo pubblica `/unlock_decision` e la macchina torna in `lane_keeping`.
 
+Il motivo della scelta di archi a raggio costante al posto di una Bézier è in `docs/manovra_ad_archi.md`.
+
 Frame locale della manovra: origine sulla prima linea dello stallo, x nel verso di marcia, y a sinistra. La distanza è integrata dalla velocità degli encoder moltiplicata per `ODOM_SCALE = 0.974`; lo yaw viene dall'EKF.
 
 ## Topic
