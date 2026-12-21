@@ -7,7 +7,7 @@ Pacchetto ROS 2 (Python) del parcheggio in parallelo: cerca uno stallo libero av
 | Nodo | Cosa fa |
 |---|---|
 | `parking_fsm` | Mappatura: avanza a `mapping_vel`, registra le linee trasversali (`/horizontal_line_dist`) e gli ostacoli ai lati (raggi LiDAR a ±90°). Per ogni coppia di linee valuta lo stallo a destra e a sinistra; il primo libero va su `/parking_input`. Uno stallo è libero se è libero sia per il LiDAR sia per la griglia (`/grid/obstacles`). |
-| `parking_executioner` | Esegue la sequenza di segmenti calcolata da `park_geometry.py` con i parametri del YAML e pubblica `{vel, radius}` su `/parking_motion_control`. |
+| `parking_executioner` | Esegue la sequenza di segmenti calcolata da `park_geometry.py` con i parametri del YAML e pubblica `{vel, radius}` su `/parking_motion_control`. Prima della prima retromarcia simula gli archi con l'ingombro dell'auto e annulla la manovra (con unlock) se l'auto supererebbe il fondo dello stallo o se l'area attraversata contiene ostacoli della griglia (parametri `entry_check_*`, `footprint_*`). |
 | `occupancy_grid_node` | Griglia di occupazione durante MAPPING (LiDAR log-odds + linee dalla maschera BEV) e stato degli stalli: LIBERO, OCCUPATO o SCONOSCIUTO. |
 | `parking_obstacle_monitor` | Solo nello stato `parking`: ostacolo davanti al paraurti entro 0,10 m. L'executioner mette in pausa il segmento corrente. |
 
